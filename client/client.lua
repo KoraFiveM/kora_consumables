@@ -12,12 +12,7 @@ local function buzzed(duration)
     end
     local walk = Config.DrunkWalk ~= false and Config.DrunkWalkClipset or nil
     if walk then
-        RequestAnimSet(walk)
-        local timeout = GetGameTimer() + 5000
-        while not HasAnimSetLoaded(walk) and GetGameTimer() < timeout do
-            Wait(0)
-        end
-        if HasAnimSetLoaded(walk) then
+        if Kora.stream.loadAnimSet(walk, nil, { timeout = 5000 }) then
             SetPedMovementClipset(PlayerPedId(), walk, 1.0)
         else
             walk = nil

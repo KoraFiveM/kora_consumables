@@ -3,7 +3,7 @@ game 'gta5'
 lua54 'yes'
 author 'Kora'
 description 'its in the name, just read'
-version '0.2.2'
+version '1.0.0'
 
 dependency 'kora_lib'
 dependency 'kora_core'

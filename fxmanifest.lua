@@ -1,4 +1,5 @@
 fx_version 'cerulean'
+name 'kora_consumables'
 game 'gta5'
 lua54 'yes'
 author 'Kora'
@@ -8,6 +9,7 @@ version '1.0.0'
 dependency 'kora_lib'
 dependency 'kora_core'
 dependency 'kora_sql'
+dependency 'kora_inventory'
 
 shared_script {
     '@kora_lib/init.lua',

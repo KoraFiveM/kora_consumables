@@ -36,7 +36,7 @@ local function takeItem(src, item, data, itemData)
     local remove = false
     if itemInfo and itemInfo.uses then
         itemInfo.uses = itemInfo.uses - 1
-        local updated = exports['qb-inventory']:SetItemData(src, item, 'info', itemInfo, itemData.slot)
+        local updated = Kora.bridge.setItemInfo(src, item, itemInfo, itemData.slot)
         if not updated then return false end
         remove = itemInfo.uses <= 0
     elseif not data.keep then

@@ -18,16 +18,6 @@ exports = setmetatable({
             statuses[#statuses + 1] = { src = src, key = key, amount = amount, low = low, high = high }
         end,
     },
-    ['qb-inventory'] = {
-        SetItemData = function(_, src, name, key, value, slot)
-            updates[#updates + 1] = { src = src, name = name, key = key, slot = slot }
-            if not metadataAccepted then return metadataAccepted end
-            local target = items[slot or 1]
-            if not target or target.name ~= name then return false end
-            target[key] = value
-            return true
-        end,
-    },
     kora_inventory = {
         removeItem = function(_, src, name, amount, slot)
             removals[#removals + 1] = { src = src, name = name, amount = amount, slot = slot }
@@ -43,6 +33,16 @@ local clock, elapsed, duringProgress = 0, 4000, nil
 GetGameTimer = function() return clock end
 local logged = {}
 Kora = {
+    bridge = {
+        setItemInfo = function(src, name, value, slot)
+            updates[#updates + 1] = { src = src, name = name, key = 'info', slot = slot }
+            if not metadataAccepted then return metadataAccepted end
+            local target = items[slot or 1]
+            if not target or target.name ~= name then return false end
+            target.info = value
+            return true
+        end,
+    },
     lang = function(key) return key end,
     logging = setmetatable({}, { __index = function(_, level)
         return function(event, message, fields) logged[#logged + 1] = { level = level, event = event, message = message, fields = fields }; return true end

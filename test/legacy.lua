@@ -14,11 +14,11 @@ exports = setmetatable({
         registerShared = function() end,
         incrementMetaData = function(_, src, key, amount) statuses[#statuses + 1] = { src = src, key = key, amount = amount } end,
     },
-    ['qb-inventory'] = { SetItemData = function() return true end },
     kora_inventory = { removeItem = function(_, src, name) removals[#removals + 1] = { src = src, name = name }; return owned end },
 }, { __call = function(_, name, fn) exported[name] = fn end })
 GetGameTimer = function() return clock end
 Kora = {
+    bridge = { setItemInfo = function() return true end },
     compat = { provideExport = function(resource, name, fn) equal(resource, 'qb-smallresources'); provided[name] = fn end },
     config = { enum = function(value) return value end, adopt = function(config) return config end },
     callback = { trigger = function() clock = clock + 5000; return true end },

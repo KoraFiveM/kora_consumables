@@ -1,4 +1,4 @@
--- Run from the resource directory: lua test/client.lua
+-- Run from the resource directory: lua .workspace/test/client.lua
 -- Check actual callback payloads; live model loading and natives are not emulated.
 local checks = 0
 local function equal(actual, expected, message)

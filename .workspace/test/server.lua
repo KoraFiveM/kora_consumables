@@ -1,4 +1,4 @@
--- Run from the resource directory: lua test/server.lua
+-- Run from the resource directory: lua .workspace/test/server.lua
 -- Execute the actual registration/defaults/server code; host APIs record calls.
 local checks = 0
 local function equal(actual, expected, message)

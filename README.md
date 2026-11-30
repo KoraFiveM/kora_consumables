@@ -12,9 +12,9 @@
 Server-validated food, drink, liquor and smoke items. Using an item needs it held; the server removes it
 and applies the status after the client progress bar finishes.
 
-## QBCore compatibility
+## Compatibility
 
-`AddFood(name, replenish)`, `AddDrink`, `AddAlcohol` and `AddCustom(name, data)` are exported (also as
+For scripts that expect `qb-smallresources`: `AddFood(name, replenish)`, `AddDrink`, `AddAlcohol` and `AddCustom(name, data)` are exported (also as
 `exports['qb-smallresources']`) with the stock signatures and `(ok, reason)` returns. Server resources only.
 
 - `replenish` is a number 0-100 added to hunger (food) or thirst (drink, alcohol).
@@ -27,8 +27,16 @@ and applies the status after the client progress bar finishes.
 
 Full documentation: see [docs/](docs/index.md).
 
-## Install
+## Requirements
 
-1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+`kora_lib`, `kora_core`, `kora_sql`, `kora_inventory`.
+
+## Installation
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), (the normal path), or copy this folder into your `resources` directory.
 2. Make sure its dependencies start first: `kora_lib`, `kora_core`, `kora_sql`, `kora_inventory`.
 3. Add `ensure kora_consumables` to your `server.cfg`.
+
+## Licence
+
+GPL-3.0, see [LICENSE](LICENSE).

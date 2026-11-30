@@ -1,4 +1,4 @@
--- Run from the resource directory: lua test/startup.lua
+-- Run from the resource directory: lua .workspace/test/startup.lua
 -- server.cfg must start kora_consumables, after the resources it depends on and
 -- not commented out. Without it the Use button has no consumable handler at all.
 local f = io.open('../../../server.cfg')

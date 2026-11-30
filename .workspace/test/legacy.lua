@@ -1,4 +1,4 @@
--- Run from the resource directory: lua test/legacy.lua
+-- Run from the resource directory: lua .workspace/test/legacy.lua
 local checks = 0
 local function equal(actual, expected, message)
     assert(actual == expected, ('%s: expected %s, got %s'):format(message or 'values differ', tostring(expected), tostring(actual)))

@@ -1,6 +1,6 @@
 # kora_consumables agent guide
 
-`kora_consumables` is a Kora FiveM resource for server-validated food, drink, liquor and smoke items. It uses a client progress bar, prop and animation, then the server applies status changes and screen effects. It also provides the `qb-smallresources` `AddFood`/`AddDrink`/`AddAlcohol`/`AddCustom` exports. Layout: `shared/Config.lua` (config and items), `shared/deafaults.lua` (class defaults and kora_lib config registration), `server/server.lua` (useables, item removal, status, exports, sync), `client/client.lua` (progress callback, props, movement and visuals), `test/` (offline Lua tests, `test/run.sh`), `tests/` (kora_qa Gherkin scenarios), `items/` (reference QBCore item list and images).
+`kora_consumables` is a Kora FiveM resource for server-validated food, drink, liquor and smoke items. It uses a client progress bar, prop and animation, then the server applies status changes and screen effects. It also provides the `qb-smallresources` `AddFood`/`AddDrink`/`AddAlcohol`/`AddCustom` exports. Layout: `shared/Config.lua` (config and items), `shared/deafaults.lua` (class defaults and kora_lib config registration), `server/server.lua` (useables, item removal, status, exports, sync), `client/client.lua` (progress callback, props, movement and visuals), `.workspace/test/` (offline Lua tests, `.workspace/test/run.sh`), `tests/` (kora_qa Gherkin scenarios), `items/` (reference QBCore item list and images).
 
 ## Documentation
 
@@ -12,7 +12,7 @@ Docs rules: plain Markdown with `title`/`sidebar_position` front matter (no `id`
 
 ## Shared contribution standards
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before editing. Humans and agents follow
+Read [CONTRIBUTING.md](.github/CONTRIBUTING.md) before editing. Humans and agents follow
 the same Kora standards and self-contained local Lua checks. Preserve the domain
 constraints above and in module guides; record policy conflicts explicitly.
 

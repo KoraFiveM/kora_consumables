@@ -52,6 +52,7 @@ Kora = {
     },
     progressbar = { start = function(options) payload = options; events[#events + 1] = 'progress'; return completed end },
     visuals = {},
+    stream = { loadAnimSet = function(set) return set end },
     util = { deepClone = function(flags)
         local copy = {}
         for key, value in pairs(flags) do copy[key] = value end

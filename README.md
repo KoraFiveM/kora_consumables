@@ -26,3 +26,9 @@ and applies the status after the client progress bar finishes.
 - Added items are sent to online clients and to players who join later.
 
 Full documentation: see [docs/](docs/index.md).
+
+## Install
+
+1. Install with the [Kora installer](https://github.com/KoraFiveM/kora-installer) or the [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe), or copy this folder into your `resources` directory.
+2. Make sure its dependencies start first: `kora_lib`, `kora_core`, `kora_sql`, `kora_inventory`.
+3. Add `ensure kora_consumables` to your `server.cfg`.

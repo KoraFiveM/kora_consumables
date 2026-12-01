@@ -25,7 +25,7 @@ For scripts that expect `qb-smallresources`: `AddFood(name, replenish)`, `AddDri
   because stock fires them from the client.
 - Added items are sent to online clients and to players who join later.
 
-Full documentation: see [docs/](docs/index.md).
+Full documentation: see [docs/](.workspace/docs/index.md).
 
 ## Requirements
 

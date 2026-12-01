@@ -7,9 +7,9 @@
       "client/creator.lua"
     ],
     "server": [
-      "kora_versioncheck.lua",
       "server/creator.lua",
       "server/data.lua",
+      "server/kora_versioncheck.lua",
       "server/schema.lua",
       "server/server.lua"
     ],

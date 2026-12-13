@@ -1,18 +1,18 @@
 return {
     progress = {
-        using = "A termék használata",
-        drink = "Ivás",
-        food = "Eszik",
-        smoke = "Dohányzás",
-        custom = "Felhasználás",
-        liquor = "Ivás",
+        using = 'A termék használata',
+        drink = 'Ivás',
+        food = 'Eszik',
+        smoke = 'Dohányzás',
+        custom = 'Felhasználás',
+        liquor = 'Ivás',
     },
     item = {
-        cigarette_description = "Egy szál cigaretta.",
-        cigarette = "Cigarettát",
+        cigarette_description = 'Egy szál cigaretta.',
+        cigarette = 'Cigarettát',
     },
     notify = {
-        drunk_title = "Részeg",
-        drunk_unlocked = "Gratulálok! Kikapcsoltad a részeg üzemmódot.",
+        drunk_title = 'Részeg',
+        drunk_unlocked = 'Gratulálok! Kikapcsoltad a részeg üzemmódot.',
     },
 }

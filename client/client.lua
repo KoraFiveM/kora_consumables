@@ -8,7 +8,11 @@ local function buzzed(duration)
     SetTimecycleModifierStrength(0.6)
     ShakeGameplayCam('DRUNK_SHAKE', 0.6)
     if Config.DrunkNotify ~= false and Kora and Kora.notify and Kora.notify.send then
-        Kora.notify.send({title = Kora.lang('notify.drunk_title'), message = Kora.lang('notify.drunk_unlocked'), type = 'info'})
+        Kora.notify.send({
+            title = Kora.lang('notify.drunk_title'),
+            message = Kora.lang('notify.drunk_unlocked'),
+            type = 'info',
+        })
     end
     local walk = Config.DrunkWalk ~= false and Config.DrunkWalkClipset or nil
     if walk then
@@ -20,7 +24,9 @@ local function buzzed(duration)
     end
     CreateThread(function()
         Wait(duration)
-        if token ~= buzzedToken then return end
+        if token ~= buzzedToken then
+            return
+        end
         ClearTimecycleModifier()
         StopGameplayCamShaking(true)
         if walk then
@@ -61,7 +67,11 @@ local function usableProp(prop, item)
         return prop
     end
     if Config.Debug then
-        Kora.logging.debug('consume.prop_skipped', 'Skipping prop because its model is invalid', {item = tostring(item), model = tostring(model)})
+        Kora.logging.debug(
+            'consume.prop_skipped',
+            'Skipping prop because its model is invalid',
+            { item = tostring(item), model = tostring(model) }
+        )
     end
     return nil
 end
@@ -107,7 +117,7 @@ Kora.callback.register('kora_consumables:progress', function(data)
         if prop.coords then
             progressProp = prop
         else
-            progressProps = {prop}
+            progressProps = { prop }
         end
     end
     local disable = itemData.disable
@@ -128,7 +138,7 @@ Kora.callback.register('kora_consumables:progress', function(data)
             propTwo = nil
         elseif animation.mode == 'animation' then
             emote = nil
-            anim = {dict = animation.dict, clip = animation.clip, flag = animation.flag}
+            anim = { dict = animation.dict, clip = animation.clip, flag = animation.flag }
             progressProp = usableProp(animation.prop or itemData.prop, data.item)
             propTwo = usableProp(animation.proptwo or itemData.proptwo, data.item)
             progressProps = nil
@@ -158,7 +168,11 @@ Kora.callback.register('kora_consumables:progress', function(data)
     })
     if not started then
         if Config.Debug then
-            Kora.logging.debug('consume.progress_failed', 'Progress did not start', {item = tostring(data.item), progress = tostring(progress)})
+            Kora.logging.debug(
+                'consume.progress_failed',
+                'Progress did not start',
+                { item = tostring(data.item), progress = tostring(progress) }
+            )
         end
         return false
     end
@@ -168,9 +182,12 @@ Kora.callback.register('kora_consumables:progress', function(data)
     return progress
 end)
 RegisterNetEvent('kora_consumables:register', function(entries)
-    if type(entries) ~= 'table' then return end
+    if type(entries) ~= 'table' then
+        return
+    end
     for _, entry in ipairs(entries) do
-        if type(entry) == 'table'
+        if
+            type(entry) == 'table'
             and type(entry.class) == 'string'
             and type(entry.item) == 'string'
             and type(entry.data) == 'table'
@@ -182,14 +199,20 @@ RegisterNetEvent('kora_consumables:register', function(entries)
 end)
 
 RegisterNetEvent('kora_consumables:catalog', function(catalog, classes)
-    if type(catalog) ~= 'table' then return end
-    for class in pairs(Config.Consumables) do Config.Consumables[class] = nil end
+    if type(catalog) ~= 'table' then
+        return
+    end
+    for class in pairs(Config.Consumables) do
+        Config.Consumables[class] = nil
+    end
     for class, items in pairs(catalog) do
         if type(class) == 'string' and type(items) == 'table' then
             Config.Consumables[class] = items
         end
     end
-    if type(classes) == 'table' then Config.ConsumableClasses = classes end
+    if type(classes) == 'table' then
+        Config.ConsumableClasses = classes
+    end
 end)
 
 CreateThread(function()

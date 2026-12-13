@@ -1,18 +1,18 @@
 return {
     progress = {
-        using = "Verwendung des Artikels",
-        drink = "Trinken",
-        food = "Essen",
-        smoke = "Rauchen",
-        custom = "Verwendung",
-        liquor = "Trinken",
+        using = 'Verwendung des Artikels',
+        drink = 'Trinken',
+        food = 'Essen',
+        smoke = 'Rauchen',
+        custom = 'Verwendung',
+        liquor = 'Trinken',
     },
     item = {
-        cigarette_description = "Eine einzige Zigarette.",
-        cigarette = "Zigarette",
+        cigarette_description = 'Eine einzige Zigarette.',
+        cigarette = 'Zigarette',
     },
     notify = {
-        drunk_title = "Betrunken",
-        drunk_unlocked = "Herzlichen Glückwunsch! Du hast den betrunkenen Modus freigeschaltet.",
+        drunk_title = 'Betrunken',
+        drunk_unlocked = 'Herzlichen Glückwunsch! Du hast den betrunkenen Modus freigeschaltet.',
     },
 }

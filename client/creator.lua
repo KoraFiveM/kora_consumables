@@ -593,7 +593,9 @@ local function navigation()
             createItemBlocks[#createItemBlocks + 1] = {
                 type = 'actions',
                 title = 'Shared item: ' .. (definition.label or createItemName),
-                actions = { { id = 'item:changeItem', label = 'Choose a different shared item', variant = 'secondary' } },
+                actions = {
+                    { id = 'item:changeItem', label = 'Choose a different shared item', variant = 'secondary' },
+                },
             }
             createItemBlocks[#createItemBlocks + 1] = {
                 type = 'list',

@@ -1,5 +1,7 @@
 local function addStatus(src, status)
-    if not status then return end
+    if not status then
+        return
+    end
     if status.hunger then
         exports.kora_core:incrementMetaData(src, 'hunger', status.hunger, 0, 100)
     end
@@ -37,7 +39,9 @@ local function takeItem(src, item, data, itemData)
     if itemInfo and itemInfo.uses then
         itemInfo.uses = itemInfo.uses - 1
         local updated = Kora.bridge.setItemInfo(src, item, itemInfo, itemData.slot)
-        if not updated then return false end
+        if not updated then
+            return false
+        end
         remove = itemInfo.uses <= 0
     elseif not data.keep then
         remove = true
@@ -49,7 +53,9 @@ local function takeItem(src, item, data, itemData)
 end
 
 local function applyUse(src, item, data, itemData)
-    if not takeItem(src, item, data, itemData) then return end
+    if not takeItem(src, item, data, itemData) then
+        return
+    end
     addStatus(src, data.status)
     if data.event then
         TriggerClientEvent(data.event, src, item)
@@ -57,7 +63,7 @@ local function applyUse(src, item, data, itemData)
 end
 
 local function useConsumable(src, category, item, data, itemData)
-    local payload = {class = category, item = item}
+    local payload = { class = category, item = item }
 
     if Config.applyStatusOn == 'start' then
         applyUse(src, item, data, itemData)
@@ -67,12 +73,18 @@ local function useConsumable(src, category, item, data, itemData)
 
     local startedAt = GetGameTimer()
     local progressbar = Kora.callback.trigger(src, 'kora_consumables:progress', payload)
-    if not progressbar then return end
+    if not progressbar then
+        return
+    end
 
     -- The client reports its own result, so a modified client could answer at once.
     -- A real use cannot come back before the progress duration has elapsed.
     if GetGameTimer() - startedAt < (data.duration or 1000) - FINISH_TOLERANCE then
-        Kora.logging.warn('consume.too_fast_ignored', 'Item use finished faster than its duration and was ignored', {playerId = src, item = item, durationMs = data.duration or 1000})
+        Kora.logging.warn(
+            'consume.too_fast_ignored',
+            'Item use finished faster than its duration and was ignored',
+            { playerId = src, item = item, durationMs = data.duration or 1000 }
+        )
         return
     end
 
@@ -82,7 +94,9 @@ end
 function registerUseable(category, item, data)
     exports.kora_core:createUseable(item, function(source, itemData)
         local src = source
-        if using[src] then return false end
+        if using[src] then
+            return false
+        end
 
         using[src] = true
         local ok, err = pcall(useConsumable, src, category, item, data, itemData)
@@ -112,10 +126,13 @@ local function registerUseables()
     end
 end
 
-
 CreateThread(function()
-    while not ConsumableDataLoaded and not ConsumableDataFailed do Wait(100) end
-    if ConsumableDataLoaded then registerUseables() end
+    while not ConsumableDataLoaded and not ConsumableDataFailed do
+        Wait(100)
+    end
+    if ConsumableDataLoaded then
+        registerUseables()
+    end
 end)
 
 -- kora_inventory ships instant built-in handlers for some of the same items
@@ -123,35 +140,47 @@ end)
 -- later inventory (re)start would replace ours; register again to keep ours.
 AddEventHandler('onResourceStart', function(resource)
     if resource == 'kora_inventory' then
-        if ConsumableDataLoaded then registerUseables() end
+        if ConsumableDataLoaded then
+            registerUseables()
+        end
     end
 end)
 
 -- Legacy qb-smallresources AddFood/AddDrink/AddAlcohol/AddCustom. Only another
 -- server resource can call these. Items still go through the normal useable
 -- flow above, so a use needs the item held and the server removes it.
-local legacyClass = {AddFood = 'food', AddDrink = 'drink', AddAlcohol = 'liquor', AddCustom = 'custom'}
-local legacyStatus = {food = 'hunger', drink = 'thirst', liquor = 'thirst'}
+local legacyClass = { AddFood = 'food', AddDrink = 'drink', AddAlcohol = 'liquor', AddCustom = 'custom' }
+local legacyStatus = { food = 'hunger', drink = 'thirst', liquor = 'thirst' }
 local lastSync = {}
 local SYNC_COOLDOWN = 5000
 
 local function amount(value)
-    if type(value) ~= 'number' then return nil end
-    if value ~= value or value < 0 or value > 100 then return nil end
+    if type(value) ~= 'number' then
+        return nil
+    end
+    if value ~= value or value < 0 or value > 100 then
+        return nil
+    end
     return value
 end
 
 local function vec(value)
-    if type(value) ~= 'table' and type(value) ~= 'vector3' then return nil end
+    if type(value) ~= 'table' and type(value) ~= 'vector3' then
+        return nil
+    end
     local x = value.x
     local y = value.y
     local z = value.z
-    if type(x) ~= 'number' or type(y) ~= 'number' or type(z) ~= 'number' then return nil end
-    return {x = x, y = y, z = z}
+    if type(x) ~= 'number' or type(y) ~= 'number' or type(z) ~= 'number' then
+        return nil
+    end
+    return { x = x, y = y, z = z }
 end
 
 local function customData(source)
-    if type(source) ~= 'table' then return nil end
+    if type(source) ~= 'table' then
+        return nil
+    end
     local data = {}
     local progress = source.progress
     local animation = source.animation
@@ -165,11 +194,8 @@ local function customData(source)
             data.duration = progress.time
         end
     end
-    if type(animation) == 'table'
-        and type(animation.animDict) == 'string'
-        and type(animation.anim) == 'string'
-    then
-        data.anim = {dict = animation.animDict, clip = animation.anim, flag = animation.flags}
+    if type(animation) == 'table' and type(animation.animDict) == 'string' and type(animation.anim) == 'string' then
+        data.anim = { dict = animation.animDict, clip = animation.anim, flag = animation.flags }
     end
     if type(prop) == 'table' and type(prop.model) == 'string' then
         data.prop = {
@@ -196,10 +222,10 @@ local function customData(source)
         end
         local value = amount(replenish.replenish)
         if key and value then
-            data.status = {[key] = value}
+            data.status = { [key] = value }
         end
         if replenish.isAlcohol then
-            data.effects = {visual = 'buzzed', duration = 15000}
+            data.effects = { visual = 'buzzed', duration = 15000 }
         end
         if type(replenish.event) == 'string' and replenish.event ~= '' and not replenish.server then
             data.event = replenish.event
@@ -237,13 +263,17 @@ local function legacyAdd(export, name, value)
 
     ApplyConsumableDefaults(class, name, data)
     local saved, saveError = SaveConsumable(class, name, data)
-    if not saved then return false, saveError end
+    if not saved then
+        return false, saveError
+    end
     upsertConsumable(class, name, data)
     return true, 'success'
 end
 
 for export in pairs(legacyClass) do
-    local handler = function(name, value) return legacyAdd(export, name, value) end
+    local handler = function(name, value)
+        return legacyAdd(export, name, value)
+    end
     exports(export, handler)
     Kora.compat.provideExport('qb-smallresources', export, handler)
 end
@@ -251,11 +281,17 @@ end
 RegisterNetEvent('kora_consumables:sync', function()
     local src = source
     local now = GetGameTimer()
-    if lastSync[src] and now - lastSync[src] < SYNC_COOLDOWN then return end
+    if lastSync[src] and now - lastSync[src] < SYNC_COOLDOWN then
+        return
+    end
     lastSync[src] = now
     CreateThread(function()
-        while not ConsumableDataLoaded and not ConsumableDataFailed do Wait(100) end
-        if ConsumableDataLoaded then TriggerClientEvent('kora_consumables:catalog', src, Config.Consumables, Config.ConsumableClasses) end
+        while not ConsumableDataLoaded and not ConsumableDataFailed do
+            Wait(100)
+        end
+        if ConsumableDataLoaded then
+            TriggerClientEvent('kora_consumables:catalog', src, Config.Consumables, Config.ConsumableClasses)
+        end
     end)
 end)
 

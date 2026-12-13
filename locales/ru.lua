@@ -1,7 +1,7 @@
 return {
     notify = {
         drunk_title = 'Опьянение',
-        drunk_unlocked = "Поздравляем! Вы разблокировали режим опьянения.",
+        drunk_unlocked = 'Поздравляем! Вы разблокировали режим опьянения.',
     },
     progress = {
         drink = 'Питьё: ',
